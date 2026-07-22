@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #06070B;
+  overflow-x: hidden;
+}
+
+body {
+  @apply font-body text-ink-hi antialiased;
+  background-image: radial-gradient(circle at 20% 0%, rgba(124, 108, 246, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(53, 208, 224, 0.08), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5 {
+  @apply font-display;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #06070B;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7C6CF6, #35D0E0);
+  border-radius: 999px;
+  border: 2px solid #06070B;
+}
+
+/* Selection color */
+::selection {
+  background: #7C6CF6;
+  color: #06070B;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #35D0E0;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Reusable component-level classes */
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-panel {
+    @apply glass rounded-3xl shadow-glass;
+  }
+
+  .section-shell {
+    @apply relative mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12 py-24 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.25em] uppercase text-cyan;
+  }
+
+  .gradient-text {
+    @apply bg-grad-primary bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-grad-primary px-6 py-3 text-sm font-semibold text-void shadow-glow transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold text-ink-hi transition-all duration-300 hover:border-white/30 hover:bg-white/[0.08];
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 font-mono text-xs text-ink-mid;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
