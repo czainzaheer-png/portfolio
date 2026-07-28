@@ -163,6 +163,48 @@ export const skillCategories = [
 /* ----------------------------------------------------------------------- */
 export const projects = [
   {
+    slug: 'sazgar-polish-data-generator',
+    title: 'SAZGAR Polish Data Generator',
+    subtitle: 'Windows desktop app for automated PDI Excel reports',
+    description:
+      'A Windows desktop application built for SAZGAR Engineering Works that turns raw, free-form vehicle text (pasted, or loaded from a .txt/.docx file) into a clean, professionally formatted "Polish Data (PDI)" Excel report — automatically detecting dates, VIN numbers, models, and colours while ignoring everything else.',
+    image: '/images/projects/sazgar-cover.jpg',
+    tech: ['Python', 'CustomTkinter', 'openpyxl', 'Pandas', 'PyInstaller', 'Inno Setup'],
+    features: [
+      'Automatic extraction of Date, VIN, Model, and Colour from raw pasted or file-loaded text',
+      'Template-aware Excel generator that writes directly into the official company template, preserving fonts, borders, fills, and signatures',
+      'Duplicate VIN detection and highlighting, with an editable, searchable preview table',
+      'Fully data-driven model/colour dictionaries (JSON config) — new vehicle models or colours can be added with zero code changes',
+      'Packaged as a standalone Windows .exe with a full Inno Setup installer for one-click company-wide distribution',
+    ],
+    challenges:
+      'The trickiest part was making the Excel writer "template-aware" — it had to auto-detect the header and footer rows in the company\'s real template by scanning for column labels and the "Total Vehicles Polish" text, then insert exactly as many rows as needed while copying the existing row\'s formatting so the sheet stayed visually identical. Packaging it as a distributable .exe with Inno Setup also required careful handling of relative paths for the bundled config, template, and asset folders.',
+    github: 'https://github.com/czainzaheer-png',
+    live: '',
+    featured: true,
+  },
+  {
+    slug: 'form-digitizer',
+    title: 'Form Digitizer',
+    subtitle: 'Offline AI-powered form-to-Excel/PDF converter',
+    description:
+      'A fully offline Streamlit tool that turns a photo or scan of any paper form into a clean, structured Excel or PDF file — running entirely on local OCR and a local Ollama LLM, with no cloud APIs and no internet connection required.',
+    image: '/images/projects/form-digitizer-cover.jpg',
+    tech: ['Python', 'Streamlit', 'Ollama', 'Tesseract OCR', 'OpenCV', 'openpyxl', 'ReportLab'],
+    features: [
+      'Two extraction modes: direct vision-LLM reading of the form image, or classic OCR + local-LLM structuring',
+      'Automatically separates standalone form fields (e.g. Color, Model, VIN #) from repeating table sections (e.g. defect logs, spare-parts lists)',
+      'Editable review grid for both form details and every detected table before export, so mistakes can be fixed with zero re-extraction',
+      'One-click dual export: a styled .xlsx with a summary sheet plus one sheet per table, and a .pdf that auto-switches to landscape for wide tables',
+      'Live Ollama connectivity status pill and a model picker for any locally pulled model',
+    ],
+    challenges:
+      'Getting a single form image to reliably split into both "form details" and one or more independent tables (a single Pre-Delivery Inspection sheet could contain a Defect/Observation table, a Spare Parts table, and a Parts Opening table) required carefully prompting the local LLM to return structured JSON rather than free text, and building a review UI flexible enough to handle a variable number of tables per form.',
+    github: 'https://github.com/czainzaheer-png',
+    live: '',
+    featured: true,
+  },
+  {
     slug: 'farmfresh',
     title: 'FarmFresh',
     subtitle: 'Farm-to-home organic subscription platform',
@@ -203,24 +245,24 @@ export const projects = [
     featured: true,
   },
   {
-    slug: 'local-ai-toolkit',
-    title: 'Local AI Toolkit',
-    subtitle: 'Offline Ollama-powered desktop AI apps',
+    slug: 'ollama-chat-dashboard',
+    title: 'Ollama Chat Dashboard',
+    subtitle: 'Offline local-LLM chat interface',
     description:
-      'A set of fully offline Streamlit applications that run entirely on local LLMs via Ollama (qwen3:4b, deepseek-r1:7b) — including an AI chat dashboard and a form digitizer that extracts fields from scanned forms into Excel and PDF.',
+      'A fully offline Streamlit chat dashboard for holding private, local conversations with open-source LLMs pulled through Ollama (qwen3:4b, deepseek-r1:7b) — no external API calls, no internet connection required.',
     image: '/images/projects/local-ai-toolkit-cover.jpg',
-    tech: ['Python', 'Streamlit', 'Ollama', 'Tesseract OCR', 'Pandas', 'ReportLab'],
+    tech: ['Python', 'Streamlit', 'Ollama', 'Pandas'],
     features: [
-      'Ollama Chat Dashboard for local, private conversations with open-source LLMs',
-      'Form Digitizer: OCR + local LLM extraction of scanned form fields',
-      'One-click export of extracted data to Excel and PDF',
+      'Clean chat interface for local, private conversations with open-source LLMs',
+      'Model picker for switching between any locally pulled Ollama model',
+      'Conversation history retained per session',
       'Zero external API calls — fully private, fully offline',
     ],
     challenges:
-      'Moved off the Gemini API entirely after hitting authentication issues, and rebuilt the extraction pipeline around Tesseract OCR plus a local LLM so the whole tool works with no internet connection and no API key at all.',
+      'Moved off the Gemini API entirely after hitting authentication issues on other tools in this space, which pushed me to standardize on fully local, offline-first AI tooling using Ollama instead — no API key, no internet dependency, no rate limits.',
     github: 'https://github.com/czainzaheer-png',
     live: '',
-    featured: true,
+    featured: false,
   },
   {
     slug: 'on-mission',
